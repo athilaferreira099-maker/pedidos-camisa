@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedido de Abadá</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+    }
+    .container {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 420px;
+      margin: auto;
+    }
+    img {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    button {
+      background-color: #25D366;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1ebe5d;
+    }
+    .alerta {
+      background: #fff3cd;
+      color: #856404;
+      padding: 15px;
+      border-radius: 6px;
+      margin-top: 15px;
+      display: none;
+      font-size: 14px;
+    }
+    .pagamento {
+      display: none;
+      margin-top: 15px;
+      text-align: center;
+    }
+    .btn-whats {
+      background-color: #128C7E;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>Pedido de Abadá</h2>
+
+<div class="container">
+
+  <img src="abada.jpg" alt="Imagem do Abadá à venda">
+
+  <form>
+    <input type="text" id="nome" placeholder="Nome completo" required>
+    <input type="tel" id="telefone" placeholder="Telefone (WhatsApp)" required>
+
+    <select id="sexo" required>
+      <option value="">Sexo</option>
+      <option value="Masculino">Masculino</option>
+      <option value="Feminino">Feminino</option>
+    </select>
+
+    <select id="modelo" required>
+      <option value="">Modelo</option>
+      <option value="Camisa">Camisa</option>
+      <option value="Regata">Regata</option>
+    </select>
+
+    <select id="tamanho" required>
+      <option value="">Tamanho</option>
+      <option value="P">P</option>
+      <option value="M">M</option>
+      <option value="G">G</option>
+      <option value="GG">GG</option>
+    </select>
+
+    <button type="button" onclick="mostrarAviso()">
+      Confirmar Pedido
+    </button>
+  </form>
+
+  <div class="alerta" id="aviso">
+    <strong>Prezado Cliente</strong><br><br>
+    Após o Pedido, Efetuar o Pagamento No Prazo De <strong>24Hrs</strong>,
+    Caso Contrário o Pedido Será Invalidado.
+    <br><br>
+    <button onclick="mostrarPagamento()">Prosseguir para Pagamento</button>
+  </div>
+
+  <div class="pagamento" id="pagamento">
+    <p><strong>A chave Pix será enviada no seu WhatsApp</strong></p>
+
+    <button class="btn-whats" onclick="enviarWhatsApp()">
+      Enviar Pedido pelo WhatsApp
+    </button>
+  </div>
+
+</div>
+
+<script>
+function mostrarAviso() {
+  document.getElementById("aviso").style.display = "block";
+}
+
+function mostrarPagamento() {
+  document.getElementById("pagamento").style.display = "block";
+}
+
+function enviarWhatsApp() {
+  const nome = document.getElementById("nome").value;
+  const telefone = document.getElementById("telefone").value;
+  const sexo = document.getElementById("sexo").value;
+  const modelo = document.getElementById("modelo").value;
+  const tamanho = document.getElementById("tamanho").value;
+
+  const numeroOficial = "5588981818183";
+
+  const mensagem =
+`🛍️ NOVO PEDIDO – SITE
+
+👤 Nome: ${nome}
+📞 Telefone: ${telefone}
+👕 Modelo: ${modelo}
+⚧ Sexo: ${sexo}
+📏 Tamanho: ${tamanho}
+💰 Pagamento: PIX
+
+⚠️ Cliente ciente do prazo de 24hrs para pagamento.`;
+
+  const url = "https://wa.me/" + numeroOficial + "?text=" + encodeURIComponent(mensagem);
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
